@@ -52,7 +52,7 @@ public class TransacaoService {
 
     @Transactional
     public String depositar(DepositoRegistrationData data) {
-        Conta conta = contaRepository.findById(data.contaDestinoId())
+        Conta conta = contaRepository.findByIdForUpdate(data.contaDestinoId())
                 .orElseThrow(() -> new EntityNotFoundException("Conta não encontrada"));
 
         conta.setSaldo(conta.getSaldo().add(data.valor()));
